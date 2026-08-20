@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Gawde.ai</title>
-    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -24,24 +23,22 @@
             }
         }
     </script>
-    
-    <!-- Lucide Icons -->
+     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    <style>
+ <style>
         :root { --theme-primary: #3b82f6; }
         .theme-green { --theme-primary: #10b981; }
         .theme-purple { --theme-primary: #8b5cf6; }
         .theme-rose { --theme-primary: #f43f5e; }
         .theme-orange { --theme-primary: #f97316; }
 
-        /* Custom scrollbar */
+/* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
         .dark ::-webkit-scrollbar-thumb { background: #475569; }
 
-        /* Chat Wallpaper Patterns */
+  /* Chat Wallpaper Patterns */
         .chat-container {
             background-color: #e5e5f7;
             background-image:  repeating-radial-gradient( circle at 0 0, transparent 0, #e5e5f7 10px ), repeating-linear-gradient( #444cf708, #444cf708 );
@@ -55,7 +52,7 @@
             background-attachment: fixed;
         }
 
-        .loading-dots:after {
+   .loading-dots:after {
             content: '.';
             animation: dots 1.5s steps(5, end) infinite;
         }
@@ -66,14 +63,13 @@
             80%, 100% { text-shadow: .25em 0 0 inherit, .5em 0 0 inherit; }
         }
 
-        .toast-enter { animation: slideIn 0.3s ease-out forwards; }
+  .toast-enter { animation: slideIn 0.3s ease-out forwards; }
         .toast-exit { animation: slideOut 0.3s ease-in forwards; }
         @keyframes slideIn { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
         @keyframes slideOut { from { transform: translateY(0); opacity: 1; } to { transform: translateY(100%); opacity: 0; } }
     </style>
 </head>
 <body class="bg-lightBg dark:bg-darkBg text-gray-900 dark:text-gray-100 h-screen flex flex-col overflow-hidden transition-colors duration-300">
-
     <!-- Header -->
     <header class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center z-10 transition-colors duration-300">
         <div class="flex items-center gap-3">
@@ -86,7 +82,7 @@
             </div>
         </div>
         
-        <div class="flex items-center gap-3">
+  <div class="flex items-center gap-3">
             <label class="flex items-center cursor-pointer gap-2" title="Enable Web Search">
                 <div class="relative">
                     <input type="checkbox" id="searchGroundingToggle" class="sr-only">
@@ -100,8 +96,7 @@
             </button>
         </div>
     </header>
-
-    <!-- Sidebar Menu & Overlay -->
+  <!-- Sidebar Menu & Overlay -->
     <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity"></div>
     <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white dark:bg-gray-800 shadow-2xl z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
         <div class="p-5 flex justify-between items-center border-b dark:border-gray-700">
@@ -111,7 +106,7 @@
             </button>
         </div>
         
-        <div class="p-5 flex-1 overflow-y-auto flex flex-col gap-6">
+ <div class="p-5 flex-1 overflow-y-auto flex flex-col gap-6">
             <!-- User Profile / Login -->
             <div id="authSection" class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-xl border border-gray-200 dark:border-gray-600">
                 <div id="loggedOutView" class="flex flex-col items-center gap-3">
@@ -127,8 +122,7 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Theme Settings -->
+    <!-- Theme Settings -->
             <div>
                 <label class="text-sm font-semibold text-gray-500 mb-2 block">Theme</label>
                 <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-xl border border-gray-200 dark:border-gray-600 mb-3">
@@ -142,7 +136,7 @@
                     </label>
                 </div>
 
-                <div class="flex items-center justify-between px-1">
+   <div class="flex items-center justify-between px-1">
                     <button class="theme-btn w-8 h-8 rounded-full bg-blue-500 border-2 border-transparent hover:scale-110 transition" data-theme="default"></button>
                     <button class="theme-btn w-8 h-8 rounded-full bg-emerald-500 border-2 border-transparent hover:scale-110 transition ring-2 ring-emerald-500 ring-offset-2 ring-offset-gray-800" data-theme="theme-green"></button>
                     <button class="theme-btn w-8 h-8 rounded-full bg-purple-500 border-2 border-transparent hover:scale-110 transition" data-theme="theme-purple"></button>
@@ -150,10 +144,9 @@
                     <button class="theme-btn w-8 h-8 rounded-full bg-orange-500 border-2 border-transparent hover:scale-110 transition" data-theme="theme-orange"></button>
                 </div>
             </div>
-
-            <div class="flex-grow"></div>
+    <div class="flex-grow"></div>
             
-            <div class="flex flex-col gap-2">
+  <div class="flex flex-col gap-2">
                 <button id="shareBtnSidebar" class="w-full flex items-center justify-center gap-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-100 p-3 rounded-xl transition">
                     <i data-lucide="share-2" class="w-5 h-5"></i> Share App Link
                 </button>
@@ -163,7 +156,6 @@
             </div>
         </div>
     </aside>
-
     <!-- Main Chat Area -->
     <main class="flex-1 overflow-y-auto p-4 chat-container flex flex-col gap-4" id="chatContainer">
         <div id="welcomeScreen" class="text-center py-10 opacity-70 mt-10">
@@ -182,8 +174,7 @@
             </div>
         </div>
     </main>
-
-    <!-- Input Area -->
+<!-- Input Area -->
     <footer class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-700 p-4 pb-6 transition-colors duration-300">
         <form id="chatForm" class="max-w-4xl mx-auto relative flex flex-col gap-2">
             <div id="attachmentPreview" class="hidden flex items-start gap-3 w-full bg-gray-50 dark:bg-gray-700/50 p-2 rounded-xl border border-gray-200 dark:border-gray-600">
@@ -195,26 +186,25 @@
                 </div>
             </div>
 
-            <div class="flex items-end gap-2 relative">
+  <div class="flex items-end gap-2 relative">
                 <input type="file" id="fileInput" accept="image/*" class="hidden">
                 <button type="button" id="attachBtn" class="p-3 md:p-4 text-gray-500 hover:text-primary transition flex-shrink-0 bg-gray-100 dark:bg-gray-700 rounded-full">
                     <i data-lucide="paperclip" class="w-5 h-5"></i>
                 </button>
                 
-                <div class="flex-1 bg-gray-100 dark:bg-gray-700 rounded-2xl border border-gray-300 dark:border-gray-600 overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<div class="flex-1 bg-gray-100 dark:bg-gray-700 rounded-2xl border border-gray-300 dark:border-gray-600 overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
                     <textarea id="userInput" rows="1" placeholder="Ask your question..." class="w-full bg-transparent text-gray-900 dark:text-white p-3 md:p-4 outline-none resize-none max-h-32 min-h-[52px]" style="line-height: 1.5;"></textarea>
                 </div>
                 
-                <button type="submit" id="sendBtn" class="bg-primary hover:opacity-90 text-white rounded-full p-3 md:p-4 flex-shrink-0 transition-transform active:scale-95 disabled:opacity-50">
+<button type="submit" id="sendBtn" class="bg-primary hover:opacity-90 text-white rounded-full p-3 md:p-4 flex-shrink-0 transition-transform active:scale-95 disabled:opacity-50">
                     <i data-lucide="send" class="w-5 h-5"></i>
                 </button>
             </div>
         </form>
     </footer>
+ <div id="toastContainer" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 flex flex-col gap-2 z-50"></div>
 
-    <div id="toastContainer" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 flex flex-col gap-2 z-50"></div>
-
-    <script type="module">
+<script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
